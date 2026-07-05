@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineStream — Premium Video Streaming Hub</title>
+  <meta name="description" content="Watch movies, TV shows, and original series live. CineStream Netflix-inspired premium video player dashboard with search filters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon"><i class="fas fa-play"></i></div>
+        <span class="brand-name">Cine<span class="brand-accent">Stream</span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" onclick="showBrowseSection('all')">Home</a></li>
+        <li><a href="#" class="nav-link" onclick="showBrowseSection('series')">TV Shows</a></li>
+        <li><a href="#" class="nav-link" onclick="showBrowseSection('movies')">Movies</a></li>
+        <li><a href="#" class="nav-link" onclick="showBrowseSection('popular')">New & Popular</a></li>
+        <li><a href="#" class="nav-link" onclick="showWatchlist()">My List</a></li>
+      </ul>
+      <div class="nav-right">
+        <!-- Search bar -->
+        <div class="search-box-wrap">
+          <input type="text" class="search-input" id="movieSearch" placeholder="Titles, genres, directors..." oninput="searchCatalog()" />
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="profile-dropdown">
+          <div class="profile-avatar">👨</div>
+        </div>
+        <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO / BILLBOARD ========== -->
+  <section class="billboard" id="billboardSection">
+    <div class="billboard-cover" id="billboardCover">🍿</div>
+    <div class="billboard-overlay"></div>
+    <div class="billboard-content">
+      <div class="billboard-badge"><i class="fas fa-crown text-gold"></i> ORIGINAL SERIES</div>
+      <h1 class="billboard-title" id="billboardTitle">The Code Chronicles</h1>
+      <p class="billboard-subtitle" id="billboardDesc">
+        A brilliant young software engineer stumbles upon a cryptographic masterkey in an old repository. Now, the cyber defense league and high-tech syndicates are hunting him.
+      </p>
+      <div class="billboard-btns">
+        <button class="btn-play" onclick="openPlayer(99, 'The Code Chronicles')">
+          <i class="fas fa-play"></i> Play Series
+        </button>
+        <button class="btn-info" onclick="openMovieDetail(99)">
+          <i class="fas fa-circle-info"></i> More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MOVIE ROWS CATALOG ========== -->
+  <main class="main-catalog" id="mainCatalog">
+    <!-- Category headers and horizontal scrollable lists -->
+    <div class="catalog-row">
+      <h3 class="row-title">Trending Now</h3>
+      <div class="movie-row-scroll" id="rowTrending"></div>
+    </div>
+
+    <div class="catalog-row">
+      <h3 class="row-title">Action & Suspense Thrillers</h3>
+      <div class="movie-row-scroll" id="rowAction"></div>
+    </div>
+
+    <div class="catalog-row">
+      <h3 class="row-title">Sci-Fi & Cyberpunk</h3>
+      <div class="movie-row-scroll" id="rowSciFi"></div>
+    </div>
+
+    <div class="catalog-row">
+      <h3 class="row-title">Horror & Dark Psychological</h3>
+      <div class="movie-row-scroll" id="rowHorror"></div>
+    </div>
+  </main>
+
+  <!-- ========== MOVIE DETAIL MODAL / DRAWER ========== -->
+  <div class="modal-overlay" id="movieDetailModal" style="display:none">
+    <div class="movie-modal glass-card">
+      <button class="modal-close" onclick="closeMovieDetail()"><i class="fas fa-xmark"></i></button>
+      <div class="modal-cover-wrap" id="modalCover">🎬</div>
+      <div class="modal-body">
+        <div class="modal-header-info">
+          <div>
+            <h2 id="modalTitle">Movie Title</h2>
+            <div class="modal-meta" id="modalMeta">2024 • 13+ • 2h 15m</div>
+          </div>
+          <div class="modal-action-btns">
+            <button class="btn-modal-play" id="modalPlayBtn"><i class="fas fa-play"></i> Play</button>
+            <button class="btn-modal-add" id="modalAddBtn" onclick="toggleWatchlistFromModal()"><i class="fas fa-plus"></i> Watchlist</button>
+          </div>
+        </div>
+        <p class="modal-desc" id="modalDesc">Detailed overview of the show storyline and clinical details.</p>
+        
+        <!-- User Reviews/Comments -->
+        <div class="modal-reviews-section">
+          <h3>Audience Review Logs</h3>
+          <div class="add-review-row">
+            <input type="text" placeholder="Add a review..." id="reviewInput" />
+            <button class="btn-add-review" onclick="addMovieReview()">Submit</button>
+          </div>
+          <div class="reviews-list" id="modalReviewsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MOVIE PLAYER SCREEN OVERLAY ========== -->
+  <div class="player-overlay" id="videoPlayerOverlay" style="display:none">
+    <div class="player-container">
+      <button class="player-back" onclick="closePlayer()"><i class="fas fa-arrow-left"></i> Back to Browse</button>
+      
+      <!-- Simulated Player Screen -->
+      <div class="video-screen">
+        <div class="screen-animation-wrap">
+          <div class="loading-spinner"></div>
+          <p id="playerSubtitle">Streaming "The Code Chronicles" in Full Ultra HD 4K...</p>
+        </div>
+
+        <!-- Video HUD Controller Bar -->
+        <div class="player-hud">
+          <div class="hud-timeline-row">
+            <div class="timeline-bar"><div class="timeline-fill" style="width: 35%"></div></div>
+            <div class="timeline-time">45:20 / 2:10:00</div>
+          </div>
+          <div class="hud-controls-row">
+            <div class="hud-left">
+              <button class="hud-btn"><i class="fas fa-backward"></i></button>
+              <button class="hud-btn"><i class="fas fa-play"></i></button>
+              <button class="hud-btn"><i class="fas fa-forward"></i></button>
+              <button class="hud-btn"><i class="fas fa-volume-high"></i></button>
+            </div>
+            <div class="hud-center" id="hudTitle">Playing: Title</div>
+            <div class="hud-right">
+              <button class="hud-btn"><i class="fas fa-closed-captioning"></i></button>
+              <button class="hud-btn"><i class="fas fa-gear"></i></button>
+              <button class="hud-btn"><i class="fas fa-expand"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <div class="brand-name">Cine<span>Stream</span></div>
+        <p>Premium Netflix clone demonstration interface. Interactive rows, video playback interface HUD simulation and reviews logger.</p>
+      </div>
+      <div class="footer-links-col"><h4>Browse</h4><a href="#">TV Shows</a><a href="#">Movies</a><a href="#">Trending</a></div>
+      <div class="footer-links-col"><h4>Info</h4><a href="#">Help Center</a><a href="#">Media Center</a><a href="#">Jobs</a></div>
+      <div class="footer-links-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Corporate Info</a></div>
+    </div>
+    <div class="footer-bottom container">
+      <p>© 2024 CineStream. Structured as educational software mockup. 🍿</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
